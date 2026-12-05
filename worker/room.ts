@@ -77,7 +77,27 @@ export class Room {
     if (!d.seats.some((s) => s.tokenHash === hash)) return json({ error: 'forbidden' }, 403)
     const iceServers: { urls: string | string[]; username?: string; credential?: string }[] = [{ urls: 'stun:stun.l.google.com:19302' }]
     if (this.env.TURN_URL) iceServers.push({ urls: this.env.TURN_URL, username: this.env.TURN_USERNAME, credential: this.env.TURN_CREDENTIAL })
-    return json({ iceServers, turn: Boolean(this.env.TURN_URL) })
+    const cf = await this.cloudflareTurn()
+    if (cf) iceServers.push(...cf)
+    return json({ iceServers, turn: Boolean(this.env.TURN_URL) || cf !== null })
+  }
+
+  /** Kredensial TURN berumur pendek dari Cloudflare Realtime (gratis). Null jika tidak dikonfigurasi atau gagal: panggilan tetap mencoba STUN. */
+  private async cloudflareTurn(): Promise<{ urls: string | string[]; username?: string; credential?: string }[] | null> {
+    const { TURN_KEY_ID: id, TURN_KEY_API_TOKEN: token } = this.env
+    if (!id || !token) return null
+    try {
+      const r = await fetch(`https://rtc.live.cloudflare.com/v1/turn/keys/${encodeURIComponent(id)}/credentials/generate-ice-servers`, {
+        method: 'POST',
+        headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
+        body: JSON.stringify({ ttl: 3600 }),
+      })
+      if (!r.ok) return null
+      const j = (await r.json()) as { iceServers?: { urls: string | string[]; username?: string; credential?: string }[] }
+      return Array.isArray(j.iceServers) ? j.iceServers : null
+    } catch {
+      return null
+    }
   }
 
   private async transcribeRoute(req: Request, d: Stored): Promise<Response> {
