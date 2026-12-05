@@ -1,0 +1,12 @@
+{
+  "name": "BETWEEN US — The Psychology of Love",
+  "short_name": "BETWEEN US",
+  "description": "Permainan papan untuk dua orang agar saling memahami.",
+  "lang": "id",
+  "start_url": "/menu",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#17141F",
+  "theme_color": "#17141F",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

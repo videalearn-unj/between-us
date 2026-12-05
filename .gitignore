@@ -1,0 +1,9 @@
+
+.claude
+.dev.vars
+.env
+.wrangler
+.wrangler-dev.log
+dist
+dist-pages
+node_modules
