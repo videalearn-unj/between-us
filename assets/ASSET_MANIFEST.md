@@ -67,3 +67,84 @@ Only files found/downloaded and indexed by this installer are listed. Existing u
 - Background Elements Remastered: Exception calling "OpenRead" with "1" argument(s): "End of Central Directory record could not be found."
 - Medals: Exception calling "OpenRead" with "1" argument(s): "End of Central Directory record could not be found."
 - Light Masks: Exception calling "OpenRead" with "1" argument(s): "End of Central Directory record could not be found."
+
+
+## Aset 3D (Grab3D, CC0 1.0)
+
+Diunduh dari Grab3D (ZIP resmi, tanpa akun). Dipangkas dan diubah ke WebP lewat scripts/prep-3d-assets.mjs. Teks lisensi: licenses/GRAB3D-CC0-LICENSE.txt. CC0 tidak mewajibkan atribusi; kredit tetap dicantumkan di halaman About.
+
+Tidak dipakai: 3dicons.co, thridy.com, Kenney furniture-kit (model 3D GLB), dan Kenney particle-pack. Alasannya Grab3D sudah mencukupi dan gayanya seragam. Partikel memakai komponen Sparkles yang sudah ada. Thridy mewajibkan kredit pada paket gratis dan tidak diperlukan.
+
+| Berkas (relatif ke public/assets) | Fungsi dan halaman pemakaian | Sumber | Lisensi | Ukuran |
+|---|---|---|---|---|
+| 3d/icons/bell.webp | Cadangan (belum dipakai di halaman) | https://grab3d.com/3d-icons/ (pastel, sudut angled, 512 px) | CC0 1.0 | 12 KiB |
+| 3d/icons/calendar.webp | Cadangan (belum dipakai di halaman) | https://grab3d.com/3d-icons/ (pastel, sudut angled, 512 px) | CC0 1.0 | 10 KiB |
+| 3d/icons/chat-heart.webp | Menu (hero Play Online) | https://grab3d.com/3d-icons/ (pastel, sudut angled, 512 px) | CC0 1.0 | 10 KiB |
+| 3d/icons/clock.webp | Cadangan (belum dipakai di halaman) | https://grab3d.com/3d-icons/ (pastel, sudut angled, 512 px) | CC0 1.0 | 17 KiB |
+| 3d/icons/cloud-sun.webp | Cadangan (belum dipakai di halaman) | https://grab3d.com/3d-icons/ (pastel, sudut angled, 512 px) | CC0 1.0 | 16 KiB |
+| 3d/icons/envelope.webp | Cadangan (belum dipakai di halaman) | https://grab3d.com/3d-icons/ (pastel, sudut angled, 512 px) | CC0 1.0 | 9 KiB |
+| 3d/icons/flower.webp | Cadangan (belum dipakai di halaman) | https://grab3d.com/3d-icons/ (pastel, sudut angled, 512 px) | CC0 1.0 | 10 KiB |
+| 3d/icons/gift.webp | Cadangan (belum dipakai di halaman) | https://grab3d.com/3d-icons/ (pastel, sudut angled, 512 px) | CC0 1.0 | 15 KiB |
+| 3d/icons/headphones.webp | Cadangan (belum dipakai di halaman) | https://grab3d.com/3d-icons/ (pastel, sudut angled, 512 px) | CC0 1.0 | 13 KiB |
+| 3d/icons/heart.webp | Landing (kartu hero), Menu (hero Play Online) | https://grab3d.com/3d-icons/ (pastel, sudut angled, 512 px) | CC0 1.0 | 10 KiB |
+| 3d/icons/microphone.webp | Cadangan (belum dipakai di halaman) | https://grab3d.com/3d-icons/ (pastel, sudut angled, 512 px) | CC0 1.0 | 12 KiB |
+| 3d/icons/moon.webp | Landing (kartu hero) | https://grab3d.com/3d-icons/ (pastel, sudut angled, 512 px) | CC0 1.0 | 14 KiB |
+| 3d/icons/padlock.webp | Cadangan (belum dipakai di halaman) | https://grab3d.com/3d-icons/ (pastel, sudut angled, 512 px) | CC0 1.0 | 9 KiB |
+| 3d/icons/paper-plane.webp | Cadangan (belum dipakai di halaman) | https://grab3d.com/3d-icons/ (pastel, sudut angled, 512 px) | CC0 1.0 | 11 KiB |
+| 3d/icons/planet.webp | Cadangan (belum dipakai di halaman) | https://grab3d.com/3d-icons/ (pastel, sudut angled, 512 px) | CC0 1.0 | 12 KiB |
+| 3d/icons/rainbow.webp | Cadangan (belum dipakai di halaman) | https://grab3d.com/3d-icons/ (pastel, sudut angled, 512 px) | CC0 1.0 | 13 KiB |
+| 3d/icons/rocket.webp | Cadangan (belum dipakai di halaman) | https://grab3d.com/3d-icons/ (pastel, sudut angled, 512 px) | CC0 1.0 | 14 KiB |
+| 3d/icons/star.webp | Menu (Album Konstelasi), Space (tautan Album), Menu hero | https://grab3d.com/3d-icons/ (pastel, sudut angled, 512 px) | CC0 1.0 | 13 KiB |
+| 3d/items/book.webp | Journal (muncul setelah ada catatan) | https://grab3d.com/sprites/cozy-item-icons/ | CC0 1.0 | 13 KiB |
+| 3d/items/candle.webp | Cadangan (belum dipakai di halaman) | https://grab3d.com/sprites/cozy-item-icons/ | CC0 1.0 | 6 KiB |
+| 3d/items/compass.webp | Menu (Continue Journey, hanya jika ada ruangan terakhir) | https://grab3d.com/sprites/cozy-item-icons/ | CC0 1.0 | 15 KiB |
+| 3d/items/crown.webp | Cadangan (belum dipakai di halaman) | https://grab3d.com/sprites/cozy-item-icons/ | CC0 1.0 | 20 KiB |
+| 3d/items/crystal-ball.webp | LUNA (Orb: idle, processing, responding, unavailable), Board (permata pion pemain 4) | https://grab3d.com/sprites/cozy-item-icons/ | CC0 1.0 | 15 KiB |
+| 3d/items/cupcake.webp | Cadangan (belum dipakai di halaman) | https://grab3d.com/sprites/cozy-item-icons/ | CC0 1.0 | 11 KiB |
+| 3d/items/dice.webp | Menu (Play Together) | https://grab3d.com/sprites/cozy-item-icons/ | CC0 1.0 | 12 KiB |
+| 3d/items/gift-box.webp | GameScreen (reward saat Connection Points naik) | https://grab3d.com/sprites/cozy-item-icons/ | CC0 1.0 | 20 KiB |
+| 3d/items/heart-pickup.webp | Jar (jumlah hati = isi toples), Board (permata pion pemain 1) | https://grab3d.com/sprites/cozy-item-icons/ | CC0 1.0 | 12 KiB |
+| 3d/items/hourglass.webp | Cadangan (belum dipakai di halaman) | https://grab3d.com/sprites/cozy-item-icons/ | CC0 1.0 | 14 KiB |
+| 3d/items/jewelry-box.webp | Menu (Our Space) | https://grab3d.com/sprites/cozy-item-icons/ | CC0 1.0 | 22 KiB |
+| 3d/items/key.webp | Cadangan (belum dipakai di halaman) | https://grab3d.com/sprites/cozy-item-icons/ | CC0 1.0 | 12 KiB |
+| 3d/items/lantern.webp | Couple Room (muncul setelah ada bintang di Album) | https://grab3d.com/sprites/cozy-item-icons/ | CC0 1.0 | 13 KiB |
+| 3d/items/letter.webp | Jar (animasi saat kenangan diambil) | https://grab3d.com/sprites/cozy-item-icons/ | CC0 1.0 | 10 KiB |
+| 3d/items/music-box.webp | Cadangan (belum dipakai di halaman) | https://grab3d.com/sprites/cozy-item-icons/ | CC0 1.0 | 15 KiB |
+| 3d/items/potion-bottle.webp | Jar (toples), Space (tautan Memory Jar) | https://grab3d.com/sprites/cozy-item-icons/ | CC0 1.0 | 13 KiB |
+| 3d/items/power-up-orb.webp | Board (permata pion pemain 2) | https://grab3d.com/sprites/cozy-item-icons/ | CC0 1.0 | 19 KiB |
+| 3d/items/quill-and-inkpot.webp | Journal (header), Space (tautan Jurnal) | https://grab3d.com/sprites/cozy-item-icons/ | CC0 1.0 | 8 KiB |
+| 3d/items/ring.webp | Landing (kartu hero), Menu (hero) | https://grab3d.com/sprites/cozy-item-icons/ | CC0 1.0 | 16 KiB |
+| 3d/items/ringed-planet.webp | Cadangan (belum dipakai di halaman) | https://grab3d.com/sprites/cozy-item-icons/ | CC0 1.0 | 16 KiB |
+| 3d/items/rose.webp | Cadangan (belum dipakai di halaman) | https://grab3d.com/sprites/cozy-item-icons/ | CC0 1.0 | 52 KiB |
+| 3d/items/scroll.webp | Cadangan (belum dipakai di halaman) | https://grab3d.com/sprites/cozy-item-icons/ | CC0 1.0 | 10 KiB |
+| 3d/items/spell-book.webp | Menu (How to Play), Space (Storybook) | https://grab3d.com/sprites/cozy-item-icons/ | CC0 1.0 | 14 KiB |
+| 3d/items/star-pickup.webp | Menu (hero), Board (permata pion pemain 3) | https://grab3d.com/sprites/cozy-item-icons/ | CC0 1.0 | 13 KiB |
+| 3d/items/teapot.webp | Cadangan (belum dipakai di halaman) | https://grab3d.com/sprites/cozy-item-icons/ | CC0 1.0 | 12 KiB |
+| 3d/items/treasure-chest.webp | Cadangan (belum dipakai di halaman) | https://grab3d.com/sprites/cozy-item-icons/ | CC0 1.0 | 16 KiB |
+| 3d/items/treasure-map.webp | Cadangan (belum dipakai di halaman) | https://grab3d.com/sprites/cozy-item-icons/ | CC0 1.0 | 19 KiB |
+| 3d/items/trophy.webp | Journal (muncul setelah ada misi selesai) | https://grab3d.com/sprites/cozy-item-icons/ | CC0 1.0 | 15 KiB |
+| 3d/items/tulip.webp | Cadangan (belum dipakai di halaman) | https://grab3d.com/sprites/cozy-item-icons/ | CC0 1.0 | 25 KiB |
+| 3d/items/vinyl-record.webp | Cadangan (belum dipakai di halaman) | https://grab3d.com/sprites/cozy-item-icons/ | CC0 1.0 | 11 KiB |
+| 3d/room/bed-se.webp | Cadangan (belum dipakai di halaman) | https://grab3d.com/sprites/cozy-isometric-furniture/ | CC0 1.0 | 5 KiB |
+| 3d/room/bed-sw.webp | Couple Room (selalu) | https://grab3d.com/sprites/cozy-isometric-furniture/ | CC0 1.0 | 4 KiB |
+| 3d/room/bookshelf-se.webp | Couple Room (setelah ada catatan jurnal) | https://grab3d.com/sprites/cozy-isometric-furniture/ | CC0 1.0 | 2 KiB |
+| 3d/room/bookshelf-sw.webp | Cadangan (belum dipakai di halaman) | https://grab3d.com/sprites/cozy-isometric-furniture/ | CC0 1.0 | 2 KiB |
+| 3d/room/fireplace-se.webp | Cadangan (belum dipakai di halaman) | https://grab3d.com/sprites/cozy-isometric-furniture/ | CC0 1.0 | 2 KiB |
+| 3d/room/fireplace-sw.webp | Couple Room (setelah ada misi selesai) | https://grab3d.com/sprites/cozy-isometric-furniture/ | CC0 1.0 | 2 KiB |
+| 3d/room/floor-lamp-se.webp | Cadangan (belum dipakai di halaman) | https://grab3d.com/sprites/cozy-isometric-furniture/ | CC0 1.0 | 2 KiB |
+| 3d/room/floor-lamp-sw.webp | Couple Room (setelah tanggal mulai diisi) | https://grab3d.com/sprites/cozy-isometric-furniture/ | CC0 1.0 | 2 KiB |
+| 3d/room/houseplant-set-se.webp | Couple Room (setelah ada kenangan di toples) | https://grab3d.com/sprites/cozy-isometric-furniture/ | CC0 1.0 | 2 KiB |
+| 3d/room/houseplant-set-sw.webp | Cadangan (belum dipakai di halaman) | https://grab3d.com/sprites/cozy-isometric-furniture/ | CC0 1.0 | 3 KiB |
+| 3d/room/nightstand-se.webp | Cadangan (belum dipakai di halaman) | https://grab3d.com/sprites/cozy-isometric-furniture/ | CC0 1.0 | 1 KiB |
+| 3d/room/nightstand-sw.webp | Couple Room (setelah ada bintang di Album) | https://grab3d.com/sprites/cozy-isometric-furniture/ | CC0 1.0 | 1 KiB |
+| 3d/room/sofa-se.webp | Couple Room (selalu) | https://grab3d.com/sprites/cozy-isometric-furniture/ | CC0 1.0 | 3 KiB |
+| 3d/room/sofa-sw.webp | Cadangan (belum dipakai di halaman) | https://grab3d.com/sprites/cozy-isometric-furniture/ | CC0 1.0 | 3 KiB |
+| 3d/room/wingback-chair-se.webp | Cadangan (belum dipakai di halaman) | https://grab3d.com/sprites/cozy-isometric-furniture/ | CC0 1.0 | 2 KiB |
+| 3d/room/wingback-chair-sw.webp | Cadangan (belum dipakai di halaman) | https://grab3d.com/sprites/cozy-isometric-furniture/ | CC0 1.0 | 2 KiB |
+| 3d/nature/cherry-blossom-tree.webp | Board (taman sudut kiri atas) | https://grab3d.com/sprites/cozy-isometric-nature/ | CC0 1.0 | 15 KiB |
+| 3d/nature/daisy-patch.webp | Board (sudut kiri bawah) | https://grab3d.com/sprites/cozy-isometric-nature/ | CC0 1.0 | 1 KiB |
+| 3d/nature/lavender-bush.webp | Board (sudut kanan atas) | https://grab3d.com/sprites/cozy-isometric-nature/ | CC0 1.0 | 3 KiB |
+| 3d/nature/rose.webp | Board (sudut kanan bawah) | https://grab3d.com/sprites/cozy-isometric-nature/ | CC0 1.0 | 4 KiB |
+| 3d/nature/willow-tree.webp | Cadangan (belum dipakai di halaman) | https://grab3d.com/sprites/cozy-isometric-nature/ | CC0 1.0 | 31 KiB |
+
+Total: 69 berkas, 780 KiB.
