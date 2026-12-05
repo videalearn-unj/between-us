@@ -7,6 +7,13 @@ import { loadSettings, applySettings } from './lib/settings'
 import { applyWorld } from './lib/cosmetics'
 import { BASE, HOSTED_ELSEWHERE } from './lib/base'
 
+// Setelah deploy baru, tab lama bisa meminta file ber-hash yang sudah diganti. Muat ulang sekali (maks. 1x/menit); /local dikecualikan agar permainan satu perangkat tidak hilang.
+window.addEventListener('vite:preloadError', (e) => {
+  if (location.pathname.endsWith('/local')) return
+  const KEY = 'bu.reloadedAt', last = Number(sessionStorage.getItem(KEY) ?? 0)
+  if (Date.now() - last < 60_000) return
+  e.preventDefault(); sessionStorage.setItem(KEY, String(Date.now())); location.reload()
+})
 applySettings(loadSettings())
 try { applyWorld() } catch { /* dunia opsional */ }
 // Service worker hanya untuk build di root domain (Cloudflare); di subpath/GitHub Pages dilewati karena path cache-nya absolut.

@@ -4,6 +4,7 @@ import type { PlayerView } from '../../shared/engine'
 import type { Action } from '../../shared/types'
 import type { Profile, Seat } from './session'
 import { apiUrl, wsUrl } from './base'
+import { retryDelay, shouldGiveUp, type RoomStatus } from './reconnect'
 
 export type Conn = 'connecting' | 'open' | 'reconnecting' | 'forbidden'
 
@@ -38,9 +39,16 @@ export function useRoom(roomId: string, seat: Seat | undefined) {
 
   useEffect(() => {
     if (!seat) { setConn('forbidden'); return }
-    let stop = false, tries = 0, timer: number, ping: number
+    let stop = false, tries = 0, timer: number, ping: number, sock: WebSocket | undefined
+    /** Tanya server apakah ruangan masih ada. Gagal menjangkau server berarti 'unknown', bukan 'gone'. */
+    const roomStatus = async (): Promise<RoomStatus> => {
+      try { const r = await fetch(apiUrl(`/api/rooms/${roomId}`)); return r.status === 404 ? 'gone' : r.ok ? 'exists' : 'unknown' } catch { return 'unknown' }
+    }
     const open = () => {
+      clearTimeout(timer)
+      if (sock && sock.readyState <= 1) return
       const s = new WebSocket(wsUrl(`/api/rooms/${roomId}/ws?token=${seat.token}`))
+      sock = s
       ws.current = s
       s.onopen = () => { tries = 0; setConn('open'); ping = window.setInterval(() => s.readyState === 1 && s.send('{"t":"ping"}'), 25000) }
       s.onmessage = (e) => {
@@ -51,13 +59,23 @@ export function useRoom(roomId: string, seat: Seat | undefined) {
       }
       s.onclose = () => {
         clearInterval(ping)
-        if (stop) return
-        setConn(tries > 6 ? 'forbidden' : 'reconnecting')
-        timer = window.setTimeout(open, Math.min(1000 * 2 ** tries++, 8000))
+        if (stop || s !== sock) return
+        setConn('reconnecting')
+        void (async () => {
+          const st = tries >= 2 ? await roomStatus() : 'unknown'
+          if (stop || s !== sock) return
+          if (shouldGiveUp(tries, st)) { setConn('forbidden'); return }
+          timer = window.setTimeout(open, retryDelay(tries++))
+        })()
       }
     }
+    /** Jaringan kembali atau tab dibuka lagi: sambung sekarang juga, jangan menunggu jeda. */
+    const wake = () => { if (stop) return; if (!sock || sock.readyState > 1) { tries = 0; open() } else if (sock.readyState === 1) sock.send('{"t":"ping"}') }
+    const onVisible = () => { if (document.visibilityState === 'visible') wake() }
+    addEventListener('online', wake)
+    document.addEventListener('visibilitychange', onVisible)
     open()
-    return () => { stop = true; clearTimeout(timer); clearInterval(ping); ws.current?.close() }
+    return () => { stop = true; clearTimeout(timer); clearInterval(ping); removeEventListener('online', wake); document.removeEventListener('visibilitychange', onVisible); sock?.close() }
   }, [roomId, seat?.token])
 
   const send = useCallback((m: ClientMsg) => { if (ws.current?.readyState === 1) ws.current.send(JSON.stringify(m)) }, [])
