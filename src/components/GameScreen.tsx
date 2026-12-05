@@ -16,6 +16,7 @@ import { DeckFan } from './DeckFan'
 import { Sparkles } from './Sparkles'
 import { Dice } from './Dice'
 import { Report } from './Report'
+import { Art } from './Art'
 
 const COACH: CoachStep[] = [
   { sel: '[data-coach=board]', title: 'Papan perjalanan', text: 'Pion kalian melangkah di sini. Warna dan singkatan petak menunjukkan jenis kartu yang akan dibuka. Tidak ada pemenang.' },
@@ -38,7 +39,8 @@ export function GameScreen({ view, act, onExit, side, luna, send, voice }: { voi
   const [focus, setFocus] = useState(false)
   // Efek suara hanya mengikuti perubahan state dari server; tidak memengaruhi permainan.
   const prevPts = useRef(view.points), prevCard = useRef(view.active?.instanceId), prevRev = useRef(!!view.active?.revealed)
-  useEffect(() => { if (view.points > prevPts.current) sfx('reward'); prevPts.current = view.points }, [view.points])
+  const [gain, setGain] = useState(0)
+  useEffect(() => { if (view.points > prevPts.current) { sfx('reward'); setGain((n) => n + 1) } prevPts.current = view.points }, [view.points])
   useEffect(() => { const id = view.active?.instanceId; if (id && id !== prevCard.current) sfx('deal'); prevCard.current = id }, [view.active?.instanceId])
   useEffect(() => { const r = !!view.active?.revealed; if (r && !prevRev.current) sfx('flip'); prevRev.current = r }, [view.active?.revealed])
   useEffect(() => {
@@ -63,7 +65,8 @@ export function GameScreen({ view, act, onExit, side, luna, send, voice }: { voi
           <motion.div layoutId={showIntro || intro ? TURN_AVATAR : undefined}><Avatar id={turn.avatar} size={40} /></motion.div>
           <div><p className="font-semibold">{myTurn ? 'Giliranmu' : `Giliran ${turn.name}`}</p><p className="text-xs text-[var(--color-muted)]">Petak {turn.pos}/{view.config.length}</p></div>
         </div>
-        <div className="flex items-center gap-2"><span className="relative px-3 py-1 rounded-full bg-[var(--color-elev)] text-[var(--color-gold)] font-bold" aria-label={`${view.points} Connection Points`}>♡ <AnimatedNumber value={view.points} /><Sparkles value={view.points} /></span>
+        <div className="flex items-center gap-2"><span className="relative px-3 py-1 rounded-full bg-[var(--color-elev)] text-[var(--color-gold)] font-bold" aria-label={`${view.points} Connection Points`}>♡ <AnimatedNumber value={view.points} /><Sparkles value={view.points} />
+          {gain > 0 && rich && <motion.span key={gain} aria-hidden className="absolute -top-11 left-1/2 -ml-6 pointer-events-none z-20" initial={{ opacity: 0, y: 22, scale: 0.5 }} animate={{ opacity: [0, 1, 1, 0], y: -10, scale: 1 }} transition={{ duration: 1.7 }}><Art kind="items" name="gift-box" size={48} /></motion.span>}</span>
 <span data-coach="controls" className="flex items-center gap-2">
           <button className="btn btn-ghost" aria-pressed={focus} title="Mode fokus (F)" onClick={() => setFocus((v) => !v)}>Fokus</button>
           <button className="btn btn-ghost" onClick={() => act({ type: 'pause' })}>Jeda</button>

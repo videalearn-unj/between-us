@@ -2,13 +2,14 @@ import { motion, useMotionValue, useSpring, useTransform } from 'motion/react'
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { Celestial } from '../components/Celestial'
+import { Art, type ArtKind } from '../components/Art'
 import { useFx, usePageVisible } from '../lib/fx'
 import { lastRoom } from '../lib/session'
 
-const CARDS = [
-  { rot: -16, x: -46, glyph: '♡', grad: 'from-[var(--color-rose)] to-[var(--color-lav)]', delay: 0 },
-  { rot: 0, x: 0, glyph: '✦', grad: 'from-[var(--color-lav)] to-[var(--color-teal)]', delay: 0.6 },
-  { rot: 16, x: 46, glyph: '☾', grad: 'from-[var(--color-teal)] to-[var(--color-rose)]', delay: 1.2 },
+const CARDS: { rot: number; x: number; art: [ArtKind, string]; grad: string; delay: number }[] = [
+  { rot: -12, x: -92, art: ['icons', 'heart'], grad: 'from-[#F3B6D2] to-[#B9A3F0]', delay: 0 },
+  { rot: 0, x: 0, art: ['icons', 'moon'], grad: 'from-[#B9A3F0] to-[#9ED8D2]', delay: 0.6 },
+  { rot: 12, x: 92, art: ['items', 'ring'], grad: 'from-[#9ED8D2] to-[#F3B6D2]', delay: 1.2 },
 ]
 
 /** Tiga kartu terbuka seperti kipas, melayang lembut dan miring mengikuti pointer (desktop). Dekoratif. */
@@ -20,7 +21,7 @@ function FanCards() {
   const rotateX = useTransform(sx, (v) => -v * 10), rotateY = useTransform(sy, (v) => v * 14)
   const float = fx.ambient && visible
   return (
-    <div className="flex justify-center mb-8 h-36" aria-hidden style={{ perspective: 800 }}
+    <div className="flex justify-center mb-8 h-44" aria-hidden style={{ perspective: 800 }}
       onPointerMove={fx.parallax ? (e) => { const r = e.currentTarget.getBoundingClientRect(); rx.set(((e.clientY - r.top) / r.height - 0.5) * 2); ry.set(((e.clientX - r.left) / r.width - 0.5) * 2) } : undefined}
       onPointerLeave={() => { rx.set(0); ry.set(0) }}>
       <motion.div className="relative w-44" style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}>
@@ -29,7 +30,10 @@ function FanCards() {
             initial={fx.rich ? { opacity: 0, y: 30, rotate: 0, x: 0 } : false}
             animate={{ opacity: 1, y: float ? [0, -8, 0] : 0, rotate: c.rot, x: c.x }}
             transition={{ opacity: { duration: 0.5, delay: 0.2 + i * 0.12 }, rotate: { type: 'spring', stiffness: 90, damping: 12, delay: 0.2 + i * 0.12 }, x: { type: 'spring', stiffness: 90, damping: 12, delay: 0.2 + i * 0.12 }, y: float ? { duration: 4.5, repeat: Infinity, ease: 'easeInOut', delay: c.delay } : { duration: 0.4, delay: 0.2 + i * 0.12 } }}>
-            <div className={`w-24 h-32 rounded-2xl bg-gradient-to-br ${c.grad} grid place-items-center text-4xl shadow-2xl border border-white/15`}>{c.glyph}</div>
+            <div className={`relative w-28 h-40 rounded-2xl bg-gradient-to-br ${c.grad} grid place-items-center shadow-2xl border border-white/40 overflow-hidden`} style={{ boxShadow: '0 18px 36px rgba(10,5,30,.55), inset 0 0 0 4px rgba(255,255,255,.25)' }}>
+              <span aria-hidden className="absolute inset-0 opacity-40 mix-blend-overlay" style={{ background: 'linear-gradient(115deg, transparent 20%, rgba(255,255,255,.9) 45%, rgba(200,170,255,.6) 55%, transparent 80%)' }} />
+              <Art kind={c.art[0]} name={c.art[1]} size={78} float={5} delay={c.delay} />
+            </div>
           </motion.div>
         ))}
       </motion.div>

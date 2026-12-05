@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Shell } from '../components/Shell'
 import { addNote, deleteMission, deleteNote, loadJournal, toggleMission, updateNote } from '../lib/journal'
+import { Art } from '../components/Art'
 
 export default function Journal() {
   const [d, setD] = useState(loadJournal())
@@ -11,6 +12,11 @@ export default function Journal() {
   return (
     <Shell title="Jurnal & misi" back="/space">
       <p className="text-xs text-[var(--color-muted)] mb-4">Jurnal dan misi ini pribadi dan hanya tersimpan di perangkat ini. Tidak dikirim ke server atau pasanganmu.</p>
+      <div aria-hidden className="flex justify-center items-end gap-6 mb-4 h-20">
+        <Art kind="items" name="quill-and-inkpot" size={76} float={4} />
+        {d.notes.length > 0 && <Art kind="items" name="book" size={76} float={4} delay={0.6} />}
+        {d.missions.some((m) => m.done) && <Art kind="items" name="trophy" size={76} float={5} delay={1.1} />}
+      </div>
       <section className="card p-5 mb-4" aria-label="Misi">
         <h2 className="font-display text-xl mb-3">Misi aktif</h2>
         {d.missions.length === 0 && <p className="text-sm text-[var(--color-muted)]">Belum ada misi. Simpan misi dari ringkasan sesi.</p>}

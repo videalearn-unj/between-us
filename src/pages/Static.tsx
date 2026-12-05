@@ -50,6 +50,7 @@ export function About() {
         <h2 className="font-display text-xl mb-2">Kredit</h2>
         <P>Gambar avatar, emosi, dan ikon ilustratif memakai Twemoji, hak cipta Twitter, Inc. dan kontributor lain, berlisensi <a className="underline" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. Sumber: <a className="underline" href="https://github.com/twitter/twemoji/tree/v14.0.2" target="_blank" rel="noreferrer">github.com/twitter/twemoji</a>. Nama berkas diubah, isi gambar tidak diubah.</P>
         <P>Teks lisensi lengkap ada di <a className="underline" href={asset('assets/licenses/TWEMOJI-LICENSE-GRAPHICS.txt')} target="_blank" rel="noreferrer">berkas lisensi</a>.</P>
+        <P>Ilustrasi 3D (ikon, benda koleksi, perabot dan tanaman isometrik) berasal dari <a className="underline" href="https://grab3d.com/" target="_blank" rel="noreferrer">Grab3D</a>, dirilis di bawah CC0 1.0 (domain publik), sehingga atribusi tidak diwajibkan dan dicantumkan sebagai ucapan terima kasih. Gambar dipangkas dan diubah ke WebP. Teks lisensi: <a className="underline" href={asset('assets/licenses/GRAB3D-CC0-LICENSE.txt')} target="_blank" rel="noreferrer">berkas lisensi</a>.</P>
       </div>
     </Shell>
   )

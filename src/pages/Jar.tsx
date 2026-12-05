@@ -4,6 +4,25 @@ import { Shell } from '../components/Shell'
 import { addMemory, deleteMemory, loadJar, MOODS, pickMemory, type Memory } from '../lib/couple'
 import { sfx } from '../lib/audio'
 import { useFx } from '../lib/fx'
+import { Art } from '../components/Art'
+
+/** Toples 3D: jumlah hati melayang mengikuti isi toples (maks. 10); amplop muncul tiap kali satu kenangan diambil. Dekoratif. */
+function JarArt({ count, drawKey }: { count: number; drawKey: number }) {
+  const hearts = Math.min(count, 10)
+  return (
+    <div aria-hidden className="relative mx-auto h-44 w-60 mb-3">
+      {Array.from({ length: hearts }, (_, i) => (
+        <Art key={i} kind="items" name="heart-pickup" size={26} float={5 + (i % 3) * 2} delay={i * 0.35} className="absolute" style={{ left: `${10 + ((i * 37) % 78)}%`, top: `${6 + ((i * 23) % 46)}%` }} />
+      ))}
+      <Art kind="items" name="potion-bottle" size={132} float={4} className="absolute left-1/2 -ml-[66px] bottom-0 z-10" />
+      {drawKey > 0 && (
+        <motion.div key={drawKey} className="absolute left-1/2 -ml-7 top-2 z-20" initial={{ opacity: 0, y: 36, scale: 0.4 }} animate={{ opacity: [0, 1, 1, 0], y: -24, scale: 1.1 }} transition={{ duration: 1.5 }}>
+          <Art kind="items" name="letter" size={56} />
+        </motion.div>
+      )}
+    </div>
+  )
+}
 
 /** Memory Jar: kenangan kecil bertulisan teks, tersimpan di perangkat ini. "Ambil satu" memilih acak; tidak ada skor atau penilaian. */
 export default function Jar() {
@@ -18,6 +37,7 @@ export default function Jar() {
   return (
     <Shell title="Memory Jar" back="/space">
       <p className="text-xs text-[var(--color-muted)] mb-4">Kenangan ini pribadi dan hanya tersimpan di perangkat ini. Tulis hal kecil yang ingin kalian ingat.</p>
+      <JarArt count={items.length} drawKey={key} />
       <section className="card p-5 mb-4" aria-label="Tambah kenangan">
         <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); if (text.trim()) { setItems(addMemory(text, mood)); setText(''); setMood(undefined) } }}>
           <label htmlFor="mem" className="sr-only">Kenangan baru</label>

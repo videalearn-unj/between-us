@@ -2,13 +2,16 @@ import { useState } from 'react'
 import type { LunaResponse } from '../../shared/ai'
 import { REFERENCES } from '../../shared/psychology'
 import { addMission } from '../lib/journal'
+import { Art } from './Art'
 
-/** Orb LUNA berdasarkan kondisi nyata: idle bernapas, processing cincin berputar, responding berdenyut, unavailable redup. */
+/** Bola kristal LUNA (3D) berdasarkan kondisi nyata: idle bernapas, processing cincin berputar, responding berdenyut, unavailable redup. */
 export function Orb({ state }: { state: 'idle' | 'processing' | 'responding' | 'unavailable' }) {
   return (
-    <div aria-hidden className="relative w-10 h-10 shrink-0">
+    <div aria-hidden className="relative w-12 h-12 shrink-0">
       {state === 'processing' && <><span className="orb-ring" /><span className="orb-ring orb-ring-2" /></>}
-      <div className={`w-10 h-10 rounded-full ${state === 'unavailable' ? 'bg-white/20' : state === 'responding' ? 'orb orb-pulse' : 'orb'}`} style={state === 'unavailable' ? { filter: 'grayscale(1) opacity(.5)' } : undefined} />
+      <div className={state === 'responding' ? 'orb-pulse' : undefined} style={state === 'unavailable' ? { filter: 'grayscale(1) opacity(.5)' } : state === 'responding' ? undefined : { animation: 'breathe 3.5s ease-in-out infinite' }}>
+        <Art kind="items" name="crystal-ball" size={48} />
+      </div>
     </div>
   )
 }

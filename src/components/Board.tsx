@@ -6,7 +6,10 @@ import { useFx } from '../lib/fx'
 import { CAT } from '../lib/meta'
 import { AVATARS, emoji } from '../lib/session'
 import { chosen } from '../lib/cosmetics'
+import { Art } from './Art'
 
+/** Permata 3D di atas tiap pion; urutan mengikuti kursi pemain sehingga stabil selama permainan. */
+const GEMS = ['heart-pickup', 'power-up-orb', 'star-pickup', 'crystal-ball']
 const COLS = 6, CELL = 92
 const pos = (i: number) => { const r = Math.floor(i / COLS), c = i % COLS; return { x: (r % 2 ? COLS - 1 - c : c) * CELL + CELL / 2, y: r * CELL + CELL / 2 } }
 
@@ -38,6 +41,7 @@ function Token({ p, i, players, animate, skip }: { p: Player; i: number; players
         <circle r="17" fill="#17141F" stroke={p.color} strokeWidth="4" />
         <image href={asset(`assets/avatars/twemoji/${p.avatar}.png`)} x="-11" y="-11" width="22" height="22" aria-hidden="true" style={{ display: img ? undefined : 'none' }} />
         <text textAnchor="middle" y="6" fontSize="18" style={{ display: img ? 'none' : undefined }}>{emoji(p.avatar)}</text>
+        <image href={asset(`assets/3d/items/${GEMS[i % GEMS.length]}.webp`)} x="-15" y="-47" width="30" height="30" aria-hidden="true" style={{ filter: 'drop-shadow(0 4px 4px rgba(0,0,0,.5))' }} />
       </g>
     </g>
   )
@@ -48,7 +52,13 @@ export function Board({ tiles, players, activeIndex, skip }: { tiles: Tile[]; pl
   const th = chosen().theme
   const { rich, tilt } = useFx()
   return (
-    <div style={tilt ? { perspective: 1200 } : undefined}>
+    <div className="relative sm:px-6 sm:pt-7 sm:pb-6" style={tilt ? { perspective: 1200 } : undefined}>
+    <div aria-hidden className="hidden sm:block">
+      <Art kind="nature" name="cherry-blossom-tree" size={84} className="absolute -left-1 -top-3" />
+      <Art kind="nature" name="lavender-bush" size={64} className="absolute -right-1 -top-1" />
+      <Art kind="nature" name="daisy-patch" size={60} className="absolute -left-1 bottom-0" />
+      <Art kind="nature" name="rose" size={60} className="absolute -right-1 bottom-0" />
+    </div>
     <svg style={tilt ? { transform: 'rotateX(22deg) scale(.97)', transformOrigin: '50% 80%' } : undefined} viewBox={`0 0 ${COLS * CELL} ${rows * CELL}`} className="w-full max-h-[60vh]" role="img" aria-label={`Papan permainan dengan ${tiles.length} petak. ${players.map((p) => `${p.name} di petak ${p.pos}`).join(', ')}`}>
       <rect width={COLS * CELL} height={rows * CELL} rx="24" fill={th.bg} />
       <polyline fill="none" stroke={th.path} strokeWidth="6" strokeLinecap="round" points={tiles.map((t) => { const p = pos(t.index); return `${p.x},${p.y}` }).join(' ')} />

@@ -1,24 +1,28 @@
 import { motion } from 'motion/react'
 import type { MouseEvent } from 'react'
 import { Link } from 'react-router-dom'
-import { Globe, Users, RotateCcw, BookOpen, Settings, ShieldCheck, Heart, Sparkles, Volume2, VolumeX } from 'lucide-react'
+import { Globe, Settings, ShieldCheck, Volume2, VolumeX } from 'lucide-react'
 import { setAudio, sfx, useAudio } from '../lib/audio'
 import { Aurora } from '../components/Aurora'
+import { Art, Tilt, type ArtKind } from '../components/Art'
 import { useFx } from '../lib/fx'
 import { lastRoom } from '../lib/session'
 
 /** Kilap foil mengikuti pointer lewat variabel CSS; tidak menggeser elemen. */
 const track = (e: MouseEvent<HTMLElement>) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`); e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`) }
 
-/** Ilustrasi dua pemain yang terhubung. Dekoratif (SVG orisinal). */
+/** Ilustrasi hero Play Online: tiap objek 3D adalah layer sendiri (melayang, miring mengikuti pointer). Dekoratif. */
 function Connection() {
   return (
-    <svg aria-hidden viewBox="0 0 260 90" className="w-full max-w-[260px]" fill="none">
-      <path d="M52 45 C 100 5, 160 85, 208 45" stroke="#D7B77B" strokeWidth="1.5" strokeDasharray="4 5" />
-      <circle cx="52" cy="45" r="26" fill="#A55278" opacity=".9" /><circle cx="52" cy="45" r="26" stroke="#EAB4CF" strokeWidth="1.5" />
-      <circle cx="208" cy="45" r="26" fill="#6C579E" opacity=".95" /><circle cx="208" cy="45" r="26" stroke="#C3ADE6" strokeWidth="1.5" />
-      <path d="M130 38 c-4-8-16-4-10 6 l10 10 l10-10 c6-10-6-14-10-6z" fill="#EAB4CF" />
-    </svg>
+    <Tilt max={8} className="flex justify-center">
+      <div aria-hidden className="relative h-36 w-72 max-w-full">
+        <Art kind="items" name="ring" size={76} float={6} delay={1.2} tilt={5} className="absolute right-3 top-10" />
+        <Art kind="icons" name="chat-heart" size={92} float={8} delay={0.3} className="absolute left-3 top-8" />
+        <Art kind="icons" name="heart" size={124} float={10} delay={0.7} className="absolute left-1/2 -ml-16 top-0 z-10" />
+        <Art kind="icons" name="star" size={38} float={5} delay={0.2} className="absolute left-[30%] -top-1" />
+        <Art kind="items" name="star-pickup" size={34} float={6} delay={1.6} className="absolute right-[26%] top-0" />
+      </div>
+    </Tilt>
   )
 }
 
@@ -26,12 +30,12 @@ export default function Menu() {
   const last = lastRoom()
   const { rich } = useFx()
   const au = useAudio()
-  const sec = [
-    { to: '/local', icon: Users, t: 'Play Together', d: 'Satu perangkat, bergantian. Cocok untuk bertemu langsung.', tint: 'from-[#6C579E]/40' },
-    ...(last ? [{ to: `/room/${last}`, icon: RotateCcw, t: 'Continue Journey', d: 'Lanjutkan ruangan terakhirmu.', tint: 'from-[#477D7D]/40' }] : []),
-    { to: '/space', icon: Heart, t: 'Our Space', d: 'Ruang pribadi: toples kenangan, Storybook, jurnal.', tint: 'from-[#A55278]/40' },
-    { to: '/album', icon: Sparkles, t: 'Album Konstelasi', d: 'Bintang untuk setiap kartu yang pernah kalian selesaikan.', tint: 'from-[#4F6FA8]/40' },
-    { to: '/tutorial', icon: BookOpen, t: 'How to Play', d: 'Aturan singkat dan cara kerja jawaban rahasia.', tint: 'from-[#D7B77B]/30' },
+  const sec: { to: string; art: [ArtKind, string]; t: string; d: string; tint: string }[] = [
+    { to: '/local', art: ['items', 'dice'], t: 'Play Together', d: 'Satu perangkat, bergantian. Cocok untuk bertemu langsung.', tint: 'from-[#6C579E]/40' },
+    ...(last ? [{ to: `/room/${last}`, art: ['items', 'compass'] as [ArtKind, string], t: 'Continue Journey', d: 'Lanjutkan ruangan terakhirmu.', tint: 'from-[#477D7D]/40' }] : []),
+    { to: '/space', art: ['items', 'jewelry-box'], t: 'Our Space', d: 'Ruang pribadi: toples kenangan, Storybook, jurnal.', tint: 'from-[#A55278]/40' },
+    { to: '/album', art: ['icons', 'star'], t: 'Album Konstelasi', d: 'Bintang untuk setiap kartu yang pernah kalian selesaikan.', tint: 'from-[#4F6FA8]/40' },
+    { to: '/tutorial', art: ['items', 'spell-book'], t: 'How to Play', d: 'Aturan singkat dan cara kerja jawaban rahasia.', tint: 'from-[#D7B77B]/30' },
   ]
   const util = [{ to: '/settings', icon: Settings, t: 'Settings' }, { to: '/privacy', icon: ShieldCheck, t: 'Privasi' }]
   return (
@@ -59,10 +63,10 @@ export default function Menu() {
               </div>
             </Link>
           </motion.div>
-          {sec.map(({ to, icon: I, t, d, tint }, i) => (
+          {sec.map(({ to, art, t, d, tint }, i) => (
             <motion.div key={t} className="col-span-1" initial={rich ? { opacity: 0, y: 16 } : false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.08 * (i + 1) }}>
               <Link to={to} className={`card h-full min-h-[120px] p-4 flex flex-col gap-2 bg-gradient-to-br ${tint} to-[var(--color-surface)] hover:bg-[var(--color-elev)] transition active:scale-[.98]`}>
-                <I aria-hidden className="text-[var(--color-lav-soft)]" size={26} />
+                <Art kind={art[0]} name={art[1]} size={60} float={4} delay={0.35 * i} tilt={3} className="-mt-1 -mb-1" />
                 <span className="font-semibold">{t}</span>
                 <span className="text-xs text-[var(--color-muted)]">{d}</span>
               </Link>

@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { BookHeart, BookOpen, Sparkles, Heart } from 'lucide-react'
 import { Aurora } from '../components/Aurora'
+import { Art, type ArtKind } from '../components/Art'
+import { CoupleRoom } from '../components/CoupleRoom'
 import { CATALOG } from '../../shared/cards'
 import { loadAlbum } from '../lib/album'
 import { daysTogether, loadCouple, loadJar, saveCouple } from '../lib/couple'
@@ -15,11 +16,11 @@ export default function Space() {
   const j = loadJournal(), jar = loadJar(), album = loadAlbum()
   const days = daysTogether(c.since, Date.now())
   const stats: [string, number][] = [['Kenangan di toples', jar.length], ['Bintang menyala', CATALOG.filter((x) => album[x.id]).length], ['Misi selesai', j.missions.filter((m) => m.done).length], ['Catatan jurnal', j.notes.length], ['Connection Points', totalPoints()]]
-  const links = [
-    { to: '/jar', icon: Heart, t: 'Memory Jar', d: 'Simpan kenangan kecil, lalu ambil satu secara acak.' },
-    { to: '/story', icon: BookHeart, t: 'Storybook', d: 'Kisah kalian, disusun dari data di perangkat ini.' },
-    { to: '/album', icon: Sparkles, t: 'Album Konstelasi', d: 'Bintang untuk setiap kartu yang selesai.' },
-    { to: '/journal', icon: BookOpen, t: 'Jurnal & misi', d: 'Refleksi pribadi dan misi opsional.' },
+  const links: { to: string; art: [ArtKind, string]; t: string; d: string }[] = [
+    { to: '/jar', art: ['items', 'potion-bottle'], t: 'Memory Jar', d: 'Simpan kenangan kecil, lalu ambil satu secara acak.' },
+    { to: '/story', art: ['items', 'spell-book'], t: 'Storybook', d: 'Kisah kalian, disusun dari data di perangkat ini.' },
+    { to: '/album', art: ['icons', 'star'], t: 'Album Konstelasi', d: 'Bintang untuk setiap kartu yang selesai.' },
+    { to: '/journal', art: ['items', 'quill-and-inkpot'], t: 'Jurnal & misi', d: 'Refleksi pribadi dan misi opsional.' },
   ]
   const upd = (p: Partial<typeof c>) => { setC({ ...c, ...p }); setSaved(false) }
   return (
@@ -29,6 +30,7 @@ export default function Space() {
         <Link to="/menu" className="text-sm text-[var(--color-muted)] inline-flex items-center min-h-11">← Kembali</Link>
         <h1 className="font-display text-3xl md:text-4xl">Our Space</h1>
         <p className="text-xs text-[var(--color-muted)]">Semua yang ada di sini pribadi dan hanya tersimpan di perangkat ini. Tidak dikirim ke server dan tidak otomatis muncul di perangkat pasanganmu.</p>
+        <CoupleRoom s={{ memories: jar.length, notes: j.notes.length, stars: CATALOG.filter((x) => album[x.id]).length, missionsDone: j.missions.filter((m) => m.done).length, hasDate: days !== undefined }} />
         <section className="card p-5 space-y-3" aria-label="Profil pasangan">
           <h2 className="font-display text-xl">Kalian berdua</h2>
           <form className="grid gap-3 sm:grid-cols-2" onSubmit={(e) => { e.preventDefault(); saveCouple({ ...c, a: c.a.trim(), b: c.b.trim() }); setSaved(true) }}>
@@ -40,8 +42,8 @@ export default function Space() {
           {days !== undefined && <p className="text-center pt-2"><span className="font-display text-4xl text-[var(--color-gold)]">{days.toLocaleString('id-ID')}</span><span className="block text-sm text-[var(--color-muted)]">hari bersama{c.a && c.b ? `, ${c.a} & ${c.b}` : ''}</span></p>}
         </section>
         <dl className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-center">{stats.map(([k, v]) => <div key={k} className="card p-3"><dd className="font-display text-2xl text-[var(--color-gold)]">{v}</dd><dt className="text-[11px] text-[var(--color-muted)]">{k}</dt></div>)}</dl>
-        <div className="grid gap-3 sm:grid-cols-2">{links.map(({ to, icon: I, t, d }) => (
-          <Link key={to} to={to} className="card p-4 flex gap-3 items-start hover:bg-[var(--color-elev)] transition min-h-[88px]"><I aria-hidden className="text-[var(--color-lav-soft)] shrink-0" size={24} /><span><span className="block font-semibold">{t}</span><span className="block text-xs text-[var(--color-muted)]">{d}</span></span></Link>
+        <div className="grid gap-3 sm:grid-cols-2">{links.map(({ to, art, t, d }) => (
+          <Link key={to} to={to} className="card p-4 flex gap-3 items-center hover:bg-[var(--color-elev)] transition min-h-[88px]"><Art kind={art[0]} name={art[1]} size={56} float={3} className="shrink-0" /><span><span className="block font-semibold">{t}</span><span className="block text-xs text-[var(--color-muted)]">{d}</span></span></Link>
         ))}</div>
       </div>
     </div>
