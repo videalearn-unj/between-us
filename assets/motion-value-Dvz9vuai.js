@@ -1,0 +1,1 @@
+import{Et as e}from"./index-D64mv6lf.js";var t=(t,n,r,i={},a,o)=>s=>{let c={},l=e(c,t,n,r,i,a,!1,o)(s);return c.animation?.start(),l};export{t};
