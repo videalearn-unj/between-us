@@ -3,6 +3,9 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { Celestial } from '../components/Celestial'
 import { Art, type ArtKind } from '../components/Art'
+import { HeroScene } from '../components/HeroScene'
+import { FeatureBanner, Steps, TopicCards, TrustBar } from '../components/LandingSections'
+import { Wave } from '../components/Wave'
 import { useFx, usePageVisible } from '../lib/fx'
 import { lastRoom } from '../lib/session'
 
@@ -46,11 +49,17 @@ function Reveal({ i, children }: { i: number; children: ReactNode }) {
   return <motion.div initial={rich ? { opacity: 0, y: 14 } : false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.35 + i * 0.09, ease: [0.22, 1, 0.36, 1] }}>{children}</motion.div>
 }
 
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return <section className="px-5 py-8"><h2 className="font-display text-2xl text-center mb-5">{title}</h2>{children}</section>
+}
+
 export default function Landing() {
   const last = lastRoom()
   return (
-    <main className="min-h-screen grid place-items-center p-6 text-center relative overflow-hidden">
+    <main className="relative overflow-hidden text-center">
       <Celestial />
+      <section className="relative min-h-screen grid place-items-center p-6">
+      <HeroScene />
       <div className="relative z-10 max-w-md">
         <FanCards />
         <Reveal i={0}><p className="tracking-[.4em] text-xs text-[var(--color-lav-soft)] mb-2">THE PSYCHOLOGY OF LOVE</p></Reveal>
@@ -63,6 +72,23 @@ export default function Landing() {
             <div className="flex gap-3 justify-center text-sm"><Link to="/tutorial" className="btn btn-ghost flex-1">How to Play</Link><Link to="/about" className="btn btn-ghost flex-1">About the Game</Link></div>
           </div>
         </Reveal>
+      </div>
+      </section>
+      <div className="relative z-10">
+        <div className="px-5 -mt-6 mb-2"><TrustBar /></div>
+        <Wave fill="var(--color-surface)" />
+        <div className="bg-[var(--color-surface)]">
+          <Section title="Jelajahi per kategori"><TopicCards /></Section>
+          <Section title="Cara bermain"><Steps /></Section>
+          <section className="px-5 pb-8"><FeatureBanner /></section>
+        </div>
+        <Wave fill="#120F19" flip />
+        <footer className="bg-[#120F19] px-5 pb-10 text-sm text-[var(--color-muted)]">
+          <nav aria-label="Tautan" className="flex flex-wrap justify-center gap-x-5 gap-y-1">
+            <Link className="min-h-11 inline-flex items-center" to="/tutorial">Cara bermain</Link><Link className="min-h-11 inline-flex items-center" to="/privacy">Privasi</Link><Link className="min-h-11 inline-flex items-center" to="/about">Tentang</Link><Link className="min-h-11 inline-flex items-center" to="/settings">Pengaturan</Link>
+          </nav>
+          <p className="mt-2 text-xs">Dibuat untuk dua orang yang ingin lebih saling mengenal.</p>
+        </footer>
       </div>
     </main>
   )

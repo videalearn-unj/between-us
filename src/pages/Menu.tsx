@@ -50,7 +50,10 @@ export default function Menu() {
             {util.map(({ to, icon: I, t }) => <Link key={t} to={to} className="btn btn-ghost text-sm px-2.5 gap-1.5"><I aria-hidden size={16} />{t}</Link>)}
           </nav>
         </div>
-        <h1 className="font-display text-3xl md:text-4xl my-4">Choose Your Journey</h1>
+        <div className="flex items-center gap-3 my-4">
+          <Art kind="items" name="crystal-ball" size={52} float={5} />
+          <h1 className="font-display text-3xl md:text-4xl">Choose Your Journey</h1>
+        </div>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
           <motion.div className="col-span-2 md:row-span-2" initial={rich ? { opacity: 0, y: 16 } : false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
             <Link to="/online" onMouseMove={track} className="card foil h-full min-h-[220px] p-6 flex flex-col justify-between gap-4 bg-gradient-to-br from-[#A55278]/35 to-[var(--color-surface)]">

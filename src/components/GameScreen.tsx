@@ -17,6 +17,7 @@ import { Sparkles } from './Sparkles'
 import { Dice } from './Dice'
 import { Report } from './Report'
 import { Art } from './Art'
+import { GameLog } from './GameLog'
 
 const COACH: CoachStep[] = [
   { sel: '[data-coach=board]', title: 'Papan perjalanan', text: 'Pion kalian melangkah di sini. Warna dan singkatan petak menunjukkan jenis kartu yang akan dibuka. Tidak ada pemenang.' },
@@ -90,6 +91,7 @@ export function GameScreen({ view, act, onExit, side, luna, send, voice }: { voi
             <p className="text-[var(--color-muted)] mt-1">Dengarkan sampai selesai tanpa menyela. Tanyakan, jangan menilai. Jeda, lewati, dan akhiri tetap tersedia. Tekan F atau tombol Fokus untuk keluar.</p></div>
         )}
         {view.active && <CardPanel view={view} act={act} voice={voice} />}
+        {!focus && <GameLog view={view} />}
         {luna && send && <LunaPanel luna={luna} view={view} send={send} />}
         {side}
       </aside>
